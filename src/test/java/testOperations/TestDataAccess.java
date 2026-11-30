@@ -72,7 +72,7 @@ public class TestDataAccess {
 		Seller seller=null;
 			db.getTransaction().begin();
 			try {
-			    seller=new Seller(email,name);
+			    seller=new Seller(email,name,"1212");
 				db.persist(seller);
 				db.getTransaction().commit();
 			}
@@ -94,7 +94,7 @@ public class TestDataAccess {
 				try {
 					seller = db.find(Seller.class, email);
 					if (seller==null) {
-						seller=new Seller(email, sellerName);
+						seller=new Seller(email, sellerName,"1212");
 				    	db.persist(seller);
 					}
 					seller.addSale(title, description, status, price, pubDate, file);

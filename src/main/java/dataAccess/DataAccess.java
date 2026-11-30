@@ -79,9 +79,9 @@ public class DataAccess  {
 		try { 
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez","0000");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga","0000");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller","0000");
 
 			
 			//Create products
@@ -247,6 +247,44 @@ public void open(){
 	public void close(){
 		db.close();
 		System.out.println("DataAcess closed");
+	}
+	
+	
+	//------------------------------------------------------------------------------
+	
+	public Seller login(String email, String password) {
+	    System.out.println(">> DataAccess: login=> email= " + email);
+	    
+	    if (email == null || email.trim().isEmpty() || password == null) {
+	        return null;
+	    }	    Seller user = db.find(Seller.class, email);
+	    
+	    if (user != null && user.getPassword().equals(password)) {
+	        return user;
+	    }
+	    return null;
+	}
+	
+	
+	
+	public boolean register(String email, String name, String password) {
+	    System.out.println(">> DataAccess: register=> email= " + email);
+	    
+	    if (email == null || email.trim().isEmpty() || password == null || password.trim().isEmpty()) {
+	        return false;
+	    }
+
+	    Seller existing = db.find(Seller.class, email);
+	    if (existing != null) {
+	        return false; 
+	    }
+
+	    db.getTransaction().begin();
+	    Seller newSeller = new Seller(email, name, password);
+	    db.persist(newSeller);
+	    db.getTransaction().commit();
+	    
+	    return true;
 	}
 	
 }
